@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Chill Movies Full Complete API",
+    "_postman_id": "12345678-abcd-efgh-ijkl-9876543210ab",
+    "description": "Postman collection lengkap Chill Movies API. Termasuk semua kategori dari seedFullMovies.js dan endpoint GET, POST (semua movie sekaligus), PATCH, DELETE.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET All Movies",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/movies",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["movies"]
+        }
+      }
+    },
+    {
+      "name": "POST All Movies (SeedFullMovies)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"movies\": [\n    { \"title\": \"All Of Us Are Dead\", \"genre\": \"Horror\", \"rating\": 4.6, \"image\": \"https://www.themoviedb.org/t/p/w1280/6RoDCnS2JrhwjCBantNt3WR5i3a.jpg\", \"category\": \"ContinueWatching\", \"trailer\": \"\", \"description\": \"\" },\n    { \"title\": \"The Batman\", \"genre\": \"Action\", \"rating\": 4.2, \"image\": \"https://media.themoviedb.org/t/p/w600_and_h900_face/74xTEgt7R36Fpooo50r9T25onhq.jpg\", \"category\": \"ContinueWatching\", \"trailer\": \"\", \"description\": \"\" },\n    { \"title\": \"Don't Look Up\", \"genre\": \"Comedy\", \"rating\": 4.5, \"image\": \"https://www.themoviedb.org/t/p/w1280/th4E1yqsE8DGpAseLiUrI60Hf8V.jpg\", \"category\": \"ContinueWatching\", \"trailer\": \"\", \"description\": \"\" },\n    { \"title\": \"A Man Called Otto\", \"genre\": \"Drama\", \"rating\": 4.4, \"image\": \"https://media.themoviedb.org/t/p/w600_and_h900_face/130H1gap9lFfiTF9iDrqNIkFvC9.jpg\", \"category\": \"ContinueWatching\", \"trailer\": \"\", \"description\": \"\" },\n    { \"title\": \"Guardian of the Galaxy\", \"genre\": \"Superhero\", \"rating\": 4.7, \"image\": \"https://media.themoviedb.org/t/p/w600_and_h900_face/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg\", \"category\": \"topMovies\", \"trailer\": \"https://www.youtube.com/embed/d96cjJhvlMA\", \"description\": \"Brash space adventurer Peter Quill ...\" },\n    { \"title\": \"Suzume\", \"genre\": \"Anime\", \"rating\": 4.5, \"image\": \"https://media.themoviedb.org/t/p/w600_and_h900_face/yStW1TXF5s7Tbtu9KjIZEaWl6HL.jpg\", \"category\": \"topMovies\", \"trailer\": \"https://www.youtube.com/embed/5pTcio2hTSw\", \"description\": \"A fantasy adventure ...\" },\n    { \"title\": \"My Hero Academia\", \"genre\": \"Anime\", \"rating\": 4.8, \"image\": \"https://media.themoviedb.org/t/p/w600_and_h900_face/phuYuzqWW9ru8EA3HVjE9W2Rr3M.jpg\", \"category\": \"trendingMovies\", \"trailer\": \"https://www.youtube.com/embed/FwE87GX3dEc\", \"description\": \"Izuku Midoriya ...\" },\n    { \"title\": \"Baymax\", \"genre\": \"Family\", \"rating\": 4.5, \"image\": \"https://media.themoviedb.org/t/p/w600_and_h900_face/muzgYvvFniQnwiTdAvfMCEkHsT4.jpg\", \"category\": \"newRelease\", \"trailer\": \"https://www.youtube.com/embed/lcYPrMk12zw\", \"description\": \"Robotics prodigy Hiro ...\" }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/movies/bulk",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["movies", "bulk"]
+        }
+      }
+    },
+    {
+      "name": "PATCH Update Movie by ID",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"title\": \"Updated Movie Title\", \"rating\": 4.9 }"
+        },
+        "url": {
+          "raw": "http://localhost:3000/movies/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["movies", "1"]
+        }
+      }
+    },
+    {
+      "name": "DELETE Movie by ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/movies/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["movies", "1"]
+        }
+      }
+    }
+  ]
+}
